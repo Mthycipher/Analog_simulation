@@ -1,2 +1,3 @@
 # Analog_simulation
-It is a part from a large project consists of simulation and real life implementation
+Dear 7adota,
+this is what you told us to do, ENJOY :)
