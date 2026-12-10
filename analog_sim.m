@@ -188,11 +188,21 @@ ylabel("|SSB(f)|");
 
 %comparision
 figure('Name',"SSB (f)");
+plot(fs,abs(ssb_filter),'b') ; 
+hold on
+plot(fs,abs(ssb_hilbert),'Color', '#D95319',LineWidth=2) ; 
+xlim([-250 250]);
+title("the SSB filter method signal vs phase method frequency domain ")
+xlabel("Time (s)");
+ylabel("amplitude");
+legend('filter','Hilbert')
+
+figure('Name',"SSB (f)");
 plot(fs,abs(SSB_filter),'b') ; 
 hold on
 plot(fs,abs(SSB_hilbert),'Color', '#D95319',LineWidth=2) ; 
 xlim([-250 250]);
-title("the SSB filter method signal frequency domain ")
+title("the SSB filter method signal vs phase method frequency domain ")
 xlabel("Frequency (Hz)");
 ylabel("|SSB(f)|");
 legend('filter','Hilbert')
