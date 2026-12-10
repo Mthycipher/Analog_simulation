@@ -13,7 +13,7 @@ L=length(m);
 Fs=1/dt;  %no of samples
 fs = (-L/2 : (L/2)-1)*Fs/L; 
 
-M_num=centerfft(m,L);
+M_num=centerfft(m,dt);
 BW_m =BW(fs,M_num)
 % analytic
 % M(f) = 2.5 * exp(-j*5*pi*f) * [sinc(5*(f-20)) + sinc(5*(f+20))]
@@ -23,20 +23,21 @@ M_ana = 2.5 * exp(-1j * 5 * pi * fs) .* (sinc(5*(fs - fm))...
 %time domain
 figure('Name',"m(t)"); 
 plot(t,m,'b');
-xlim([0 0.5]);
+%xlim([0 0.5]);
 title(" the m signal ");
 xlabel("time (sec)");
 
 
 %frequency domain
 figure('Name',"M(f)");
-stem(fs,M_num,'r') ; 
+plot(fs,abs(M_num),'b') ; 
 hold on
-%stem(fs,M_ana,'b') ; 
+plot(fs,abs(M_ana),'r--') ; 
 %xlim([-25 25]);
 title("the M signal")
 xlabel("Frequency (Hz)");
 ylabel("|M(f)|");
+legend('numerical','analytical')
 
 %{
 %**********************DSB-SC**************************
