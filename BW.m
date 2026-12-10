@@ -1,11 +1,13 @@
-function [B]= BW(fs,M)
+function [B]= BW(fs,M,signaltype)
 therehold=0.01*max(abs(M));
-index=find(fs>=0 & M>=therehold);
+index=find(fs>=0 & abs(M)>=therehold);
 f_low  = min(fs(index));
-f_high = max(fs(index));
-if (f_high==f_low)
-        B = f_high;         
-    else
-        B = f_high - f_low;  
+f_high = max(fs(index));   
+switch lower(signaltype)
+        case 'bb'
+            B = f_high;
+
+       case 'bp'
+            B = f_high - f_low;
 end
 end

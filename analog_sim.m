@@ -8,13 +8,13 @@ t= 0:dt:5-dt; %time
 
 %     main signal
 m=cos(2*pi*fm*t); % signal m(t)
-m(t >= 5) = 0;  %bec t=5 not included
-L=length(m);
+m(t ==0) = 0;  %bec t=5 not included
+N=11*length(m);
 Fs=1/dt;  %no of samples
-fs = (-L/2 : (L/2)-1)*Fs/L; 
+fs = (-N/2 : (N/2)-1)*Fs/N; 
 
-M_num=centerfft(m,dt);
-BW_m =BW(fs,M_num)
+M_num=centerfft(m,dt,N);
+BW_m =BW(fs,M_num,'bb')
 % analytic
 % M(f) = 2.5 * exp(-j*5*pi*f) * [sinc(5*(f-20)) + sinc(5*(f+20))]
 M_ana = 2.5 * exp(-1j * 5 * pi * fs) .* (sinc(5*(fs - fm))...
@@ -23,7 +23,7 @@ M_ana = 2.5 * exp(-1j * 5 * pi * fs) .* (sinc(5*(fs - fm))...
 %time domain
 figure('Name',"m(t)"); 
 plot(t,m,'b');
-%xlim([0 0.5]);
+xlim([-0.5 5.5]);
 title(" the m signal ");
 xlabel("time (sec)");
 
@@ -33,13 +33,13 @@ figure('Name',"M(f)");
 plot(fs,abs(M_num),'b') ; 
 hold on
 plot(fs,abs(M_ana),'r--') ; 
-%xlim([-25 25]);
+xlim([-40 40]);
 title("the M signal")
 xlabel("Frequency (Hz)");
 ylabel("|M(f)|");
 legend('numerical','analytical')
 
-%{
+
 %**********************DSB-SC**************************
 
 fc=200;
@@ -65,7 +65,7 @@ title("the S_DSB signal")
 xlabel("Frequency (Hz)");
 ylabel("|S_DSB(f)|");
 
-
+%{
 % demodulation
 %Lowpass filter
     
